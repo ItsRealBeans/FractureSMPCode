@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CGC",
+    "CCC"
+  ],
+  "key": {
+    "C": "fracturesmp:compacted_blaze_rod",
+    "G": {
+      "fabric:type": "fabric:custom_data",
+      "base": "minecraft:amethyst_shard",
+      "nbt": "{fractured_gem:1}"
+    }
+  },
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "imbue_gem": "fire"
+      },
+      "minecraft:item_model": "fracturesmp:gem_fire",
+      "minecraft:custom_name": {
+        "text": "Ember Gem",
+        "color": "gold",
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "text": "Imbues a Fractured weapon with Fire.",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Use it at the Fracture Forge.",
+          "color": "dark_gray",
+          "italic": false
+        }
+      ],
+      "minecraft:enchantment_glint_override": true
+    }
+  }
+}

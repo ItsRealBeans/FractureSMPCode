@@ -1,0 +1,21 @@
+{
+  "parent": "fracturesmp:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald",
+      "components": {
+        "minecraft:item_model": "fracturesmp:gem_surge"
+      }
+    },
+    "title": "Terminal Velocity",
+    "description": "Speedy thing goes in, speedy thing comes out.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "get_gem": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

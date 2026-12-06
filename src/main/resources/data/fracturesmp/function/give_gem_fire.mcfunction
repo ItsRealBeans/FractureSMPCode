@@ -1,0 +1,1 @@
+give @s minecraft:amethyst_shard[custom_data={imbue_gem:"fire"},item_model="fracturesmp:gem_fire",custom_name={text:"Ember Gem",color:"gold",italic:0b},lore=[{text:"Imbues a Fractured weapon with Fire.",color:gray,italic:0b},{text:"Use it at the Fracture Forge.",color:dark_gray,italic:0b}],enchantment_glint_override=true]

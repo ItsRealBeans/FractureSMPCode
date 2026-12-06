@@ -1,0 +1,18 @@
+{
+  "display": {
+    "icon": {
+      "id": "fracturesmp:forge"
+    },
+    "title": "FractureSMP",
+    "description": "",
+    "background": "minecraft:block/netherite_block",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

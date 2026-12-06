@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GBG",
+    "BAB",
+    "GBG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "A": "minecraft:amethyst_shard",
+    "B": "minecraft:experience_bottle"
+  },
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1,
+    "components": {
+      "minecraft:item_model": "fracturesmp:gem_fractured",
+      "minecraft:custom_data": { "fractured_gem": 1 },
+      "minecraft:custom_name": { "text": "Fractured Gem", "color": "light_purple", "italic": false },
+      "minecraft:lore": [
+        { "text": "Hold right-click to lower your Strain.", "color": "gray", "italic": false },
+        { "text": "30 second cooldown between gems.", "color": "dark_gray", "italic": false }
+      ],
+      "minecraft:enchantment_glint_override": true,
+      "minecraft:consumable": { "consume_seconds": 1.0, "animation": "eat", "has_consume_particles": false },
+      "minecraft:use_cooldown": { "seconds": 30.0, "cooldown_group": "fracturesmp:gem" }
+    }
+  }
+}

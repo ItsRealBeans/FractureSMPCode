@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CGC",
+    "CCC"
+  ],
+  "key": {
+    "C": "fracturesmp:compacted_breeze_rod",
+    "G": {
+      "fabric:type": "fabric:custom_data",
+      "base": "minecraft:amethyst_shard",
+      "nbt": "{fractured_gem:1}"
+    }
+  },
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "imbue_gem": "stun"
+      },
+      "minecraft:item_model": "fracturesmp:gem_stun",
+      "minecraft:custom_name": {
+        "text": "Stasis Gem",
+        "color": "aqua",
+        "italic": false
+      },
+      "minecraft:lore": [
+        {
+          "text": "Imbues a Fractured weapon with Stun.",
+          "color": "gray",
+          "italic": false
+        },
+        {
+          "text": "Use it at the Fracture Forge.",
+          "color": "dark_gray",
+          "italic": false
+        }
+      ],
+      "minecraft:enchantment_glint_override": true
+    }
+  }
+}

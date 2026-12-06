@@ -1,0 +1,21 @@
+{
+  "parent": "fracturesmp:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald",
+      "components": {
+        "minecraft:item_model": "fracturesmp:gem_smash"
+      }
+    },
+    "title": "Metric Ton",
+    "description": "How many squirrels is that?",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "get_gem": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

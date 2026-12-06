@@ -1,0 +1,1 @@
+scoreboard objectives add fracturesmp.gem minecraft.used:minecraft.amethyst_shard

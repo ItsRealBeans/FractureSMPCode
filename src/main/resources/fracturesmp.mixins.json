@@ -1,0 +1,24 @@
+{
+	"required": true,
+	"package": "com.fracturesmp.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ExampleMixin",
+		"LivingEntityMixin",
+		"PlayerMixin",
+		"LivingEntityHunterMixin",
+		"EnchantmentMenuMixin",
+		"AnvilMenuMixin",
+		"LivingEntitySurgeMixin",
+		"EntitySurgeMixin"
+	],
+	"client": [
+		"BossBarShakeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

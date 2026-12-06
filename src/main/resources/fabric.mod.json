@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "fracturesmp",
+	"version": "${version}",
+	"name": "FractureSMP",
+	"description": "The official mod of FractureSMP",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/fracturesmp/icon.png",
+	"environment": "*",
+	"accessWidener": "fracturesmp.classtweaker",
+	"entrypoints": {
+		"main": [
+			"com.fracturesmp.FractureSMP"
+		],
+		"client": [
+			"com.fracturesmp.client.FractureSMPClient"
+		]
+	},
+	"mixins": [
+		"fracturesmp.mixins.json",
+		{
+			"config": "fracturesmp.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": "*"
+	}
+}

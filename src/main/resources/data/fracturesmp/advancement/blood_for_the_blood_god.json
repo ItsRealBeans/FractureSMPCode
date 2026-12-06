@@ -1,0 +1,21 @@
+{
+  "parent": "fracturesmp:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald",
+      "components": {
+        "minecraft:item_model": "fracturesmp:gem_hunter"
+      }
+    },
+    "title": "Blood for the Blood God",
+    "description": "TechnoBlade never dies.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "get_gem": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
