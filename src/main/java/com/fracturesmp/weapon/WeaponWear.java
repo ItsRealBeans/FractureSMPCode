@@ -6,7 +6,9 @@ import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -21,17 +23,58 @@ public final class WeaponWear {
     private WeaponWear() {
     }
 
-    /** Swords, axes, spears, tridents and the mace count as weapons. */
+    /** Swords, axes, spears, tridents, bows, crossbows and the mace count as weapons. */
     public static boolean isWeapon(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return false;
         }
-        if (stack.getItem() == Items.MACE || stack.getItem() == Items.TRIDENT) {
+        if (stack.getItem() == Items.MACE || stack.getItem() == Items.TRIDENT || isRanged(stack)) {
             return true;
         }
         return stack.is(holder -> holder.is(ItemTags.SWORDS)
                 || holder.is(ItemTags.AXES)
                 || holder.is(ItemTags.SPEARS));
+    }
+
+    /** True for a bow or a crossbow. */
+    public static boolean isRanged(ItemStack stack) {
+        return stack != null
+                && !stack.isEmpty()
+                && (stack.getItem() == Items.BOW || stack.getItem() == Items.CROSSBOW);
+    }
+
+    /**
+     * Finds the player's own bow or crossbow that an arrow was fired from. The arrow only
+     * carries a copy, so this looks for the same kind of weapon with the same imbue:
+     * main hand first, then off hand, then the rest of the inventory.
+     */
+    public static ItemStack findFiredFrom(ServerPlayer player, ItemStack fired) {
+        if (!isRanged(fired)) {
+            return ItemStack.EMPTY;
+        }
+        String imbue = getImbue(fired);
+        ItemStack main = player.getMainHandItem();
+        if (sameKind(main, fired, imbue)) {
+            return main;
+        }
+        ItemStack off = player.getOffhandItem();
+        if (sameKind(off, fired, imbue)) {
+            return off;
+        }
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (sameKind(stack, fired, imbue)) {
+                return stack;
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static boolean sameKind(ItemStack stack, ItemStack fired, String imbue) {
+        return !stack.isEmpty()
+                && stack.getItem() == fired.getItem()
+                && imbue.equals(getImbue(stack));
     }
 
     // ---- wear -------------------------------------------------------------

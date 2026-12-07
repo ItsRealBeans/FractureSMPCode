@@ -37,6 +37,10 @@ public final class ImbueRules {
         return stack.is(holder -> holder.is(ItemTags.SWORDS));
     }
 
+    public static boolean isAxe(ItemStack stack) {
+        return stack.is(holder -> holder.is(ItemTags.AXES));
+    }
+
     public static boolean isSpear(ItemStack stack) {
         return stack.is(holder -> holder.is(ItemTags.SPEARS));
     }
@@ -49,6 +53,7 @@ public final class ImbueRules {
         return switch (imbue) {
             case "smash" -> false;
             case "hunter" -> isSword(weapon);
+            case "stun" -> isAxe(weapon);
             case "surge" -> isSpear(weapon);
             case "static" -> isTrident(weapon);
             default -> true;

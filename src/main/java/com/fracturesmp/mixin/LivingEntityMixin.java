@@ -7,6 +7,7 @@ import com.fracturesmp.weapon.WeaponWear;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -47,6 +48,16 @@ public abstract class LivingEntityMixin {
         if (source.isDirect() && source.getEntity() instanceof ServerPlayer attacker) {
             ItemStack weapon = attacker.getMainHandItem();
             if (WeaponWear.isWeapon(weapon) && WeaponWear.isFractured(weapon)) {
+                int cut = FractureConfig.get("weapon_fracture_damage_cut");
+                result = result * (100 - cut) / 100.0F;
+            }
+        }
+
+        // Shooter's bow or crossbow is Fractured: its arrows deal less damage.
+        if (source.getDirectEntity() instanceof AbstractArrow arrow
+                && source.getEntity() instanceof ServerPlayer) {
+            ItemStack fired = arrow.getWeaponItem();
+            if (WeaponWear.isRanged(fired) && WeaponWear.isFractured(fired)) {
                 int cut = FractureConfig.get("weapon_fracture_damage_cut");
                 result = result * (100 - cut) / 100.0F;
             }

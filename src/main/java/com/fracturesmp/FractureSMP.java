@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -80,6 +81,21 @@ public class FractureSMP implements ModInitializer {
 				ItemStack weapon = hitter.getMainHandItem();
 				if (WeaponWear.isWeapon(weapon)) {
 					WeaponWear.addWear(weapon, FractureConfig.get("weapon_wear_per_hit"));
+				}
+			}
+			// Arrows and bolts that hit a player wear down the bow or crossbow that fired them.
+			// (Wear comes from hits, not from shooting.)
+			if (entity instanceof ServerPlayer arrowTarget
+					&& source.getDirectEntity() instanceof AbstractArrow arrow
+					&& source.getEntity() instanceof ServerPlayer shooter
+					&& shooter != arrowTarget
+					&& FractureConfig.get("weapon_wear") == 1) {
+				ItemStack fired = arrow.getWeaponItem();
+				if (WeaponWear.isRanged(fired)) {
+					ItemStack bow = WeaponWear.findFiredFrom(shooter, fired);
+					if (!bow.isEmpty()) {
+						WeaponWear.addWear(bow, FractureConfig.get("weapon_wear_per_hit"));
+					}
 				}
 			}
 			// Imbued weapons trigger their effect on direct hits (players and mobs).
