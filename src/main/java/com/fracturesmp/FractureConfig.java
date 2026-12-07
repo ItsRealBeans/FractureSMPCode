@@ -74,7 +74,12 @@ public final class FractureConfig {
         add("imbue_static_hits_per_target", 2, 1, 10, "Most times one Static chain can hit the same target");
         add("imbue_static_damage", 5, 0, 200, "Damage per Static jump, in health points (2 = 1 heart)");
         add("imbue_static_cooldown_ticks", 130, 0, 12000, "Ticks between Static triggers per player (20 = 1 second)");
-    }
+        add("imbue_overload_max_levels", 20, 1, 100, "Most times a crossbow can be Overloaded");
+        add("imbue_overload_level_ticks", 50, 1, 1200, "Extra charge ticks per Overload level (20 = 1 second)");
+        add("imbue_overload_damage_percent", 10, 0, 200, "Percent more arrow damage per Overload level (added together, not compounding)");
+        add("imbue_overload_accurate_level", 5, 1, 100, "Overload level where arrow spread reaches zero");
+        add("imbue_overload_straight_level", 10, 1, 100, "Overload level where arrows stop dropping and fly straight");
+}
 
     private FractureConfig() {
     }
