@@ -69,7 +69,7 @@ public final class Achievements {
             }
         }
         if (found.containsAll(ANCIENT_IMBUES)) {
-            grant(player, "all_ancients", "get_all");
+            grant(player, "split_the_world", "get_all");
         }
     }
 }
