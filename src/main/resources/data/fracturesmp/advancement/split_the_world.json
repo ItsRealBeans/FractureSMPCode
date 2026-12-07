@@ -1,0 +1,21 @@
+{
+  "parent": "fracturesmp:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald",
+      "components": {
+        "minecraft:item_model": "fracturesmp:gem_fractured"
+      }
+    },
+    "title": "Split The World",
+    "description": "Hold all the powers of the ancients, the balance of the world is under your control now",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "get_all": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
