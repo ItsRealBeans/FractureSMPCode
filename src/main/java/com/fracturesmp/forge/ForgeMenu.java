@@ -1,8 +1,10 @@
 package com.fracturesmp.forge;
 
 import com.fracturesmp.FractureConfig;
+import com.fracturesmp.weapon.Achievements;
 import com.fracturesmp.weapon.ImbueRules;
 import com.fracturesmp.weapon.WeaponWear;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -105,6 +107,11 @@ public class ForgeMenu extends ItemCombinerMenu {
 
         if (!player.hasInfiniteMaterials()) {
             player.giveExperienceLevels(-levels);
+        }
+
+        // Taking an imbued weapon earns that imbue's achievement.
+        if (usedImbueGem && player instanceof ServerPlayer serverPlayer) {
+            Achievements.grantImbue(serverPlayer, WeaponWear.getImbue(stack));
         }
 
         inputSlots.setItem(0, ItemStack.EMPTY);
