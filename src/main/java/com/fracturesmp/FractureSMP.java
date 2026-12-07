@@ -5,6 +5,7 @@ import com.fracturesmp.forge.ModItems;
 import com.fracturesmp.forge.ModMenus;
 import com.fracturesmp.strain.StrainDisplay;
 import com.fracturesmp.strain.StrainManager;
+import com.fracturesmp.weapon.Achievements;
 import com.fracturesmp.weapon.CooldownHud;
 import com.fracturesmp.weapon.Imbues;
 import com.fracturesmp.weapon.WeaponWear;
@@ -45,6 +46,7 @@ public class FractureSMP implements ModInitializer {
 				StrainEffects.update(player);
 				Imbues.tick(player);
 				CooldownHud.tick(player);
+				Achievements.tick(player);
 			}
 			// Save every 30 seconds in case of a crash.
 			saveCounter++;
