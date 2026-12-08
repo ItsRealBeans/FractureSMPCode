@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "fracturesmp:item/compacted_gold_block"
+  }
+}
