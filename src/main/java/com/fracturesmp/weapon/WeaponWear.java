@@ -140,6 +140,7 @@ public final class WeaponWear {
             case "hunter" -> "Hunter";
             case "surge" -> "Surge";
             case "static" -> "Static";
+            case "overload" -> "Overload";
             default -> id;
         };
     }

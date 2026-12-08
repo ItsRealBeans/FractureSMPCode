@@ -3,6 +3,7 @@ package com.fracturesmp.mixin;
 import com.fracturesmp.FractureConfig;
 import com.fracturesmp.strain.StrainManager;
 import com.fracturesmp.strain.StrainTier;
+import com.fracturesmp.weapon.Overload;
 import com.fracturesmp.weapon.WeaponWear;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -53,13 +54,17 @@ public abstract class LivingEntityMixin {
             }
         }
 
-        // Shooter's bow or crossbow is Fractured: its arrows deal less damage.
+        // Arrows: a Fractured bow or crossbow cuts damage, an Overloaded crossbow adds it.
         if (source.getDirectEntity() instanceof AbstractArrow arrow
                 && source.getEntity() instanceof ServerPlayer) {
             ItemStack fired = arrow.getWeaponItem();
             if (WeaponWear.isRanged(fired) && WeaponWear.isFractured(fired)) {
                 int cut = FractureConfig.get("weapon_fracture_damage_cut");
                 result = result * (100 - cut) / 100.0F;
+            }
+            int bonus = Overload.damagePercent(fired);
+            if (bonus > 0) {
+                result = result * (100 + bonus) / 100.0F;
             }
         }
 

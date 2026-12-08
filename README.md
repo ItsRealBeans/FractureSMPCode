@@ -2,6 +2,9 @@ Official code of the FractureSMP Mod. Feel free to take the code and use it on y
 
 Special thanks to emptytheregister and Void for some ideas!
 
+Latest version located in FractureSMPCode/build/libs
+(Don't download the source it's not the actual mod)
+
 This mod adds the fracture system that when taking damage increases the strain of the player. The higher your strain, the more damage you take, plus other effects (See Below)
 
 

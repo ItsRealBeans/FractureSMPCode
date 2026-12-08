@@ -16,6 +16,7 @@ public final class ModItems {
     public static final Item COMPACTED_ECHO_SHARD = item("compacted_echo_shard");
     public static final Item COMPACTED_IRON_INGOT = item("compacted_iron_ingot");
     public static final Item COMPACTED_COPPER_BLOCK = item("compacted_copper_block");
+    public static final Item COMPACTED_GOLD_BLOCK = item("compacted_gold_block");
 
     private ModItems() {
     }

@@ -20,6 +20,8 @@ import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.fracturesmp.weapon.Overload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 
 public class FractureSMP implements ModInitializer {
 	public static final String MOD_ID = "fracturesmp";
@@ -39,6 +41,8 @@ public class FractureSMP implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
 				FractureCommands.register(dispatcher));
 
+		ServerEntityEvents.ENTITY_LOAD.register(Overload::onArrowLoad);
+
 		// Every game tick: recovery for online players, then refresh bar, speed and effects.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -48,6 +52,7 @@ public class FractureSMP implements ModInitializer {
 				Imbues.tick(player);
 				CooldownHud.tick(player);
 				Achievements.tick(player);
+				Overload.tick(player);
 			}
 			// Save every 30 seconds in case of a crash.
 			saveCounter++;

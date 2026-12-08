@@ -56,6 +56,7 @@ public final class ImbueRules {
             case "stun" -> isAxe(weapon);
             case "surge" -> isSpear(weapon);
             case "static" -> isTrident(weapon);
+            case "overload" -> isCrossbow(weapon);
             default -> true;
         };
     }
@@ -65,6 +66,10 @@ public final class ImbueRules {
         return isSpear(stack)
                 && !WeaponWear.isFractured(stack)
                 && "surge".equals(WeaponWear.getImbue(stack));
+    }
+
+    public static boolean isCrossbow(ItemStack stack) {
+        return stack.getItem() == Items.CROSSBOW;
     }
 
     /** Whole seconds of Surge cooldown left (0 = ready). */

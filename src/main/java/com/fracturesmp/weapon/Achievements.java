@@ -15,7 +15,7 @@ public final class Achievements {
 
     // Every ancient imbue. Add "overload" and "explosive" here when those imbues exist.
     private static final List<String> ANCIENT_IMBUES =
-            List.of("hunter", "stun", "smash", "surge", "static");
+            List.of("hunter", "stun", "smash", "surge", "static", "overload");
 
     private Achievements() {
     }
@@ -28,6 +28,7 @@ public final class Achievements {
             case "smash" -> "metric_ton";
             case "surge" -> "terminal_velocity";
             case "static" -> "high_voltage";
+            case "overload" -> "justice";
             default -> "";
         };
     }
@@ -70,6 +71,8 @@ public final class Achievements {
         }
         if (found.containsAll(ANCIENT_IMBUES)) {
             grant(player, "split_the_world", "get_all");
+
+            
         }
     }
 }
