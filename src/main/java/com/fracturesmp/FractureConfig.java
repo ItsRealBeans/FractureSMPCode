@@ -86,6 +86,7 @@ public final class FractureConfig {
         add("imbue_tremor_slow_level", 2, 1, 10, "Slowness level from a tremor");
         add("imbue_tremor_swap_percent", 25, 0, 100, "Percent chance per tremor that a player's hotbar swaps (once per catalyst per player)");
         add("imbue_tremor_lifetime_seconds", 60, 5, 3600, "Seconds before a catalyst fades away by itself");
+        add("imbue_tremor_hit_cooldown_ticks", 10, 0, 200, "Ticks after a hit before a Tremor catalyst can be damaged again (20 = 1 second)");
     }
 
     private FractureConfig() {

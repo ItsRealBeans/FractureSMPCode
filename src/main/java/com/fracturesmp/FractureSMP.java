@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 import com.fracturesmp.weapon.Overload;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import com.fracturesmp.weapon.Tremor;
+import com.fracturesmp.weapon.ModEntities;
 
 public class FractureSMP implements ModInitializer {
 	public static final String MOD_ID = "fracturesmp";
@@ -37,6 +38,7 @@ public class FractureSMP implements ModInitializer {
 		ModMenus.register();
 		FractureConfig.load();
 		StrainManager.load();
+		ModEntities.register();
 
 		// The /fracture command.
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->

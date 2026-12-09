@@ -7,5 +7,6 @@
   "item.fracturesmp.compacted_iron_ingot": "Compacted Iron Ingot",
   "item.fracturesmp.compacted_copper_block": "Compacted Copper Block",
   "item.fracturesmp.compacted_gold_block": "Compacted Gold Block",
-  "item.fracturesmp.compacted_obsidian_block": "Compacted Obsidian Block"
+  "item.fracturesmp.compacted_obsidian_block": "Compacted Obsidian Block",
+  "entity.fracturesmp.tremor_catalyst": "Tremor Catalyst"
 }
