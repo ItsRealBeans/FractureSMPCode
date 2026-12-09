@@ -141,6 +141,7 @@ public final class WeaponWear {
             case "surge" -> "Surge";
             case "static" -> "Static";
             case "overload" -> "Overload";
+            case "tremor" -> "Tremor";
             default -> id;
         };
     }

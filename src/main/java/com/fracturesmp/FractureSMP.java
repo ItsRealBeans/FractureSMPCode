@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.fracturesmp.weapon.Overload;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import com.fracturesmp.weapon.Tremor;
 
 public class FractureSMP implements ModInitializer {
 	public static final String MOD_ID = "fracturesmp";
@@ -42,9 +43,13 @@ public class FractureSMP implements ModInitializer {
 				FractureCommands.register(dispatcher));
 
 		ServerEntityEvents.ENTITY_LOAD.register(Overload::onArrowLoad);
+		ServerEntityEvents.ENTITY_LOAD.register(Tremor::onEntityLoad);
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register(Tremor::onAllowDamage);
+		ServerLivingEntityEvents.ALLOW_DEATH.register(Tremor::onAllowDeath);
 
 		// Every game tick: recovery for online players, then refresh bar, speed and effects.
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+				Tremor.tick(server);
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				StrainManager.get(player.getUUID()).tick();
 				StrainDisplay.update(player);

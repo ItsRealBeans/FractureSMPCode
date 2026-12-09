@@ -79,7 +79,14 @@ public final class FractureConfig {
         add("imbue_overload_damage_percent", 10, 0, 200, "Percent more arrow damage per Overload level (added together, not compounding)");
         add("imbue_overload_accurate_level", 5, 1, 100, "Overload level where arrow spread reaches zero");
         add("imbue_overload_straight_level", 10, 1, 100, "Overload level where arrows stop dropping and fly straight");
-}
+        add("imbue_tremor_health", 20, 1, 1000, "Damage needed to destroy a Tremor catalyst");
+        add("imbue_tremor_radius", 8, 1, 64, "Blocks around a catalyst that feel the tremors");
+        add("imbue_tremor_interval_ticks", 40, 5, 1200, "Ticks between tremors (20 = 1 second)");
+        add("imbue_tremor_slow_ticks", 60, 1, 600, "Ticks a tremor slows players for");
+        add("imbue_tremor_slow_level", 2, 1, 10, "Slowness level from a tremor");
+        add("imbue_tremor_swap_percent", 25, 0, 100, "Percent chance per tremor that a player's hotbar swaps (once per catalyst per player)");
+        add("imbue_tremor_lifetime_seconds", 60, 5, 3600, "Seconds before a catalyst fades away by itself");
+    }
 
     private FractureConfig() {
     }

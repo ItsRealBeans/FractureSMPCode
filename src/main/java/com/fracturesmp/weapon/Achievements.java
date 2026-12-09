@@ -15,7 +15,7 @@ public final class Achievements {
 
     // Every ancient imbue. Add "overload" and "explosive" here when those imbues exist.
     private static final List<String> ANCIENT_IMBUES =
-            List.of("hunter", "stun", "smash", "surge", "static", "overload");
+            List.of("hunter", "stun", "smash", "surge", "static", "overload", "tremor");
 
     private Achievements() {
     }
@@ -29,6 +29,7 @@ public final class Achievements {
             case "surge" -> "terminal_velocity";
             case "static" -> "high_voltage";
             case "overload" -> "justice";
+            case "tremor" -> "magnitude_100";
             default -> "";
         };
     }

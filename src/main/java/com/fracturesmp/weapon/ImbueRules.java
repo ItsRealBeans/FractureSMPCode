@@ -57,8 +57,13 @@ public final class ImbueRules {
             case "surge" -> isSpear(weapon);
             case "static" -> isTrident(weapon);
             case "overload" -> isCrossbow(weapon);
+            case "tremor" -> isBow(weapon);
             default -> true;
         };
+    }
+    
+    public static boolean isBow(ItemStack stack) {
+        return stack.getItem() == Items.BOW;
     }
 
     /** True for a working (unfractured) spear carrying the Surge imbue. */
